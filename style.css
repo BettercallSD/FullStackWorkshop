@@ -2,35 +2,36 @@ main {
     display: grid;
     grid-template-columns: 3fr 1fr;
     gap: 2rem;
+    padding: 1.5rem;
 }
-#title{
-	color:purple;
-}
-header{
-	background-color: #2D1B69;
-	padding:1rem 2rem;
-	display: block;
-}
-nav{
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 1rem;
 
-}
-#log{
-	color: white;
-	font-weight: bold;
 
+header {
+    background-color: #2D1B69;
+    padding: 1rem 2rem;
 }
-#lists{
-	display: flex;
-	flex-direction: row;
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+#logo {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#lists {
+    display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-	gap: 1rem;
-	text-emphasis-color: wheat;
+    gap: 1rem;
+    text-emphasis-color: wheat;
 }
 
 #lists a {
@@ -44,23 +45,47 @@ nav{
     color: white;
 }
 
-.photos {
-    width: 160px;
-    height: auto;
-    margin: 10px 0;
+
+body {
+    margin: 0;
+    background-color: #F4F3F8;
 }
 
-.photos img, .photos video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 8px;
+#courses {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
 }
+
+#courses article {
+    margin-bottom: 2rem;
+}
+
+
+.photos {
+    width: 100%;
+    max-width: 650px;
+    margin: 15px 0;
+}
+
+.photos img,
+.photos video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
 #resources {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
 }
+
 #resources article {
     flex: 1 1 200px;
     padding: 1rem;
@@ -68,16 +93,12 @@ nav{
     border-radius: 10px;
 }
 
-@media (max-width: 768px) {
-    main {
-        grid-template-columns: 1fr;
-    }
-
-    #lists {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+aside {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
 }
+
 
 footer {
     background-color: #201447;
@@ -91,24 +112,11 @@ footer p {
     margin: 0.5rem;
     color: #D8CFF0;
 }
-body{
-	margin: 0;
-	background-color: #F4F3F8;
 
-}
-#courses, #resources {
-    background-color: white;
-    padding: 1.5rem;
-    border-radius: 12px;
-}
 
-aside {
-    background-color: white;
-    padding: 1.5rem;
-    border-radius: 12px;
-}
 
 @media (max-width: 480px) {
+
     header {
         padding: 1rem;
     }
@@ -138,5 +146,15 @@ aside {
 
     main {
         padding: 1rem;
+    }
+
+    #courses,
+    #resources,
+    aside {
+        padding: 1rem;
+    }
+
+    .photos {
+        max-width: 100%;
     }
 }
