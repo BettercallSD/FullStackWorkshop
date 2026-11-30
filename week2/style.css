@@ -1,0 +1,160 @@
+main {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 2rem;
+    padding: 1.5rem;
+}
+
+
+header {
+    background-color: #2D1B69;
+    padding: 1rem 2rem;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+#logo {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#lists {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    text-emphasis-color: wheat;
+}
+
+#lists a {
+    color: #E5DDFB;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+#lists a:hover {
+    color: white;
+}
+
+
+body {
+    margin: 0;
+    background-color: #F4F3F8;
+}
+
+#courses {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+#courses article {
+    margin-bottom: 2rem;
+}
+
+
+.photos {
+    width: 100%;
+    max-width: 650px;
+    margin: 15px 0;
+}
+
+.photos img,
+.photos video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+#resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+#resources article {
+    flex: 1 1 200px;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+aside {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+
+footer {
+    background-color: #201447;
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+footer p {
+    margin: 0.5rem;
+    color: #D8CFF0;
+}
+
+
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 1rem;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        background-color: hotpink;
+    }
+
+    #lists {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 1rem;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+
+    #lists li {
+        flex-shrink: 0;
+    }
+
+    #lists a {
+        font-size: 0.9rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    #courses,
+    #resources,
+    aside {
+        padding: 1rem;
+    }
+
+    .photos {
+        max-width: 100%;
+    }
+}
