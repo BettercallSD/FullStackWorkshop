@@ -60,7 +60,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </nav>
 </header>
 
-<main>
+<main class="form-page">
+    <div class="form-card">
     <h2>Delete Course</h2>
 
     <?php if ($error): ?>
@@ -75,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Yes, Delete</button>
         <a href="index.php">Cancel</a>
     </form>
+</div>
 </main>
 
 </body>

@@ -1,10 +1,10 @@
-main {
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    gap: 2rem;
-    padding: 1.5rem;
-}
 
+body {
+    margin: 0;
+    background-color: #F4F3F8;
+    font-family: Arial, sans-serif;
+    color: #28243A;
+}
 
 header {
     background-color: #2D1B69;
@@ -31,7 +31,7 @@ nav {
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    text-emphasis-color: wheat;
+    list-style: none;
 }
 
 #lists a {
@@ -45,10 +45,11 @@ nav {
     color: white;
 }
 
-
-body {
-    margin: 0;
-    background-color: #F4F3F8;
+main {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 2rem;
+    padding: 1.5rem;
 }
 
 #courses {
@@ -60,7 +61,6 @@ body {
 #courses article {
     margin-bottom: 2rem;
 }
-
 
 .photos {
     width: 100%;
@@ -99,6 +99,23 @@ aside {
     border-radius: 12px;
 }
 
+#announcements article {
+    padding: 1rem 0;
+    border-bottom: 1px solid #E5E1EF;
+}
+
+#announcements h4 {
+    color: #2D1B69;
+    margin-bottom: 0.5rem;
+}
+
+#announcements p {
+    line-height: 1.5;
+}
+
+#announcements small {
+    color: #777;
+}
 
 footer {
     background-color: #201447;
@@ -113,10 +130,101 @@ footer p {
     color: #D8CFF0;
 }
 
+/* Form pages */
 
+.form-page {
+    display: block;
+    max-width: 700px;
+    margin: 3rem auto;
+    padding: 1rem;
+}
 
-@media (max-width: 480px) {
+.form-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
 
+.form-card h2 {
+    color: #2D1B69;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.form-card label {
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    outline: none;
+    border-color: #6C4CCF;
+}
+
+.form-card button {
+    background-color: #2D1B69;
+    color: white;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+.form-card button:hover {
+    background-color: #49309B;
+}
+
+.form-card .delete-button {
+    background-color: #B42332;
+}
+
+.form-card .delete-button:hover {
+    background-color: #8F1825;
+}
+
+.form-card a {
+    color: #49309B;
+    text-decoration: none;
+}
+
+.errors {
+    background-color: #FDECEC;
+    color: #A12626;
+    padding: 1rem 1rem 1rem 2.5rem;
+    border-radius: 7px;
+    margin-bottom: 1rem;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
     header {
         padding: 1rem;
     }
@@ -124,11 +232,9 @@ footer p {
     nav {
         flex-direction: column;
         align-items: flex-start;
-        background-color: hotpink;
     }
 
     #lists {
-        flex-direction: row;
         flex-wrap: nowrap;
         gap: 1rem;
         width: 100%;
@@ -145,6 +251,7 @@ footer p {
     }
 
     main {
+        grid-template-columns: 1fr;
         padding: 1rem;
     }
 
@@ -156,5 +263,13 @@ footer p {
 
     .photos {
         max-width: 100%;
+    }
+
+    .form-page {
+        margin: 1rem auto;
+    }
+
+    .form-card {
+        padding: 1.2rem;
     }
 }

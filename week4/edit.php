@@ -165,7 +165,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </nav>
 </header>
 
-<main>
+<main class="form-page">
+    <div class="form-card">
     <h2>Edit Course</h2>
 
     <?php if ($errors): ?>
@@ -209,6 +210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Save changes</button>
 
     </form>
+</div>
 </main>
 
 </body>

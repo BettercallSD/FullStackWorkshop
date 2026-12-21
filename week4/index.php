@@ -1,3 +1,4 @@
+
 <?php
 require __DIR__ . '/connect.php';
 
@@ -28,11 +29,8 @@ $count = $pdo->prepare(
 $count->execute($params);
 
 $totalRecords = (int) $count->fetchColumn();
-
 $totalPages = max(1, (int) ceil($totalRecords / $perPage));
-
 $page = min($page, $totalPages);
-
 $offset = ($page - 1) * $perPage;
 
 $sql = 'SELECT CourseID, CourseName, Description, Level, Duration, Image, CategoryID
@@ -68,15 +66,28 @@ $durationStmt = $pdo->query(
 );
 $totalWeeks = (int) $durationStmt->fetchColumn();
 
+$announcementStmt = $pdo->query(
+    'SELECT
+        Announcements.Title,
+        Announcements.Message,
+        Announcements.AnnouncementDate,
+        Courses.CourseName
+     FROM Announcements
+     INNER JOIN Courses
+        ON Announcements.CourseID = Courses.CourseID
+     ORDER BY Announcements.AnnouncementDate DESC'
+);
+
+$announcements = $announcementStmt->fetchAll();
+
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css">
-
     <title>Courseguru</title>
 </head>
 
@@ -100,8 +111,6 @@ $totalWeeks = (int) $durationStmt->fetchColumn();
 
     <section id="courses">
 
-        
-
         <form method="get" action="index.php">
             <input
                 type="search"
@@ -120,9 +129,9 @@ $totalWeeks = (int) $durationStmt->fetchColumn();
 
             <button type="submit">Search</button>
             <a href="index.php">Reset</a>
-
         </form>
-           <h2>My Enrolled Courses</h2>
+
+        <h2>My Enrolled Courses</h2>
 
         <?php if (!$rows): ?>
 
@@ -155,13 +164,13 @@ $totalWeeks = (int) $durationStmt->fetchColumn();
                             <?php if (in_array($extension, ['mp4', 'webm', 'ogv'])): ?>
 
                                 <video controls>
-                                    <source src="<?= $mediaPath ?>" type="<?= $extension === 'mp4' ? 'video/mp4' : ($extension === 'webm' ? 'video/webm' : 'video/ogg') ?>">
+                                    <source src="<?= htmlspecialchars($mediaPath) ?>" type="<?= $extension === 'mp4' ? 'video/mp4' : ($extension === 'webm' ? 'video/webm' : 'video/ogg') ?>">
                                     Your browser does not support the video element.
                                 </video>
 
                             <?php else: ?>
 
-                                <img src="<?= $mediaPath ?>" alt="<?= htmlspecialchars($row['CourseName']) ?>">
+                                <img src="<?= htmlspecialchars($mediaPath) ?>" alt="<?= htmlspecialchars($row['CourseName']) ?>">
 
                             <?php endif; ?>
 
@@ -288,9 +297,38 @@ $totalWeeks = (int) $durationStmt->fetchColumn();
             <p>Python Programming - 40%</p>
         </section>
 
-        <section>
+        <section id="announcements">
+
             <h3>Announcements</h3>
-            <p>New learning materials are now available!!!</p>
+
+            <?php if (!$announcements): ?>
+
+                <p>No announcements available.</p>
+
+            <?php else: ?>
+
+                <?php foreach ($announcements as $announcement): ?>
+
+                    <article>
+
+                        <h4><?= htmlspecialchars($announcement['Title']) ?></h4>
+
+                        <p><?= htmlspecialchars($announcement['Message']) ?></p>
+
+                        <p>
+                            Course: <?= htmlspecialchars($announcement['CourseName']) ?>
+                        </p>
+
+                        <small>
+                            <?= htmlspecialchars($announcement['AnnouncementDate']) ?>
+                        </small>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            <?php endif; ?>
+
         </section>
 
     </aside>
