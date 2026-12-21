@@ -1,4 +1,3 @@
-
 <?php
 require __DIR__ . '/connect.php';
 
@@ -53,6 +52,22 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 
 $stmt->execute();
 $rows = $stmt->fetchAll();
+
+$beginnerStmt = $pdo->query(
+    "SELECT CourseName FROM Courses WHERE Level = 'Beginner'"
+);
+$beginnerCourses = $beginnerStmt->fetchAll();
+
+$summaryStmt = $pdo->query(
+    'SELECT CourseName, Duration FROM Courses'
+);
+$summaries = $summaryStmt->fetchAll();
+
+$durationStmt = $pdo->query(
+    'SELECT SUM(Duration) FROM Courses'
+);
+$totalWeeks = (int) $durationStmt->fetchColumn();
+
 ?>
 
 <!DOCTYPE html>
@@ -61,163 +76,229 @@ $rows = $stmt->fetchAll();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css">
+
     <title>Courseguru</title>
 </head>
+
 <body>
 
 <header>
-<nav>
-<h1><a href="index.php" id="logo">Courseguru</a></h1>
-<ul id="lists">
-<li><a href="#courses">Enrolled Courses</a></li>
-<li><a href="#resources">Available Courses</a></li>
-<li><a href="#dashboard">My Dashboard</a></li>
-<li><a href="tutors.html">Tutors</a></li>
-</ul>
-</nav>
+    <nav>
+        <h1><a href="index.php" id="logo">Courseguru</a></h1>
+
+        <ul id="lists">
+            <li><a href="#courses">Enrolled Courses</a></li>
+            <li><a href="#resources">Available Courses</a></li>
+            <li><a href="#dashboard">My Dashboard</a></li>
+            <li><a href="tutors.html">Tutors</a></li>
+        </ul>
+    </nav>
 </header>
 
 <main>
-<section id="courses">
-    <h2>Available Courses</h2>
 
-    <form method="get" action="index.php">
+    <section id="courses">
 
-        <input
-            type="search"
-            name="q"
-            placeholder="Search courses..."
-            value="<?= htmlspecialchars($search) ?>"
-        >
+        
 
-        <select name="filter">
-            <option value="">All Levels</option>
-            <option value="Beginner" <?= $filter === 'Beginner' ? 'selected' : '' ?>>Beginner</option>
-            <option value="Intermediate" <?= $filter === 'Intermediate' ? 'selected' : '' ?>>Intermediate</option>
-            <option value="Advanced" <?= $filter === 'Advanced' ? 'selected' : '' ?>>Advanced</option>
-        </select>
+        <form method="get" action="index.php">
+            <input
+                type="search"
+                name="q"
+                placeholder="Search courses..."
+                value="<?= htmlspecialchars($search) ?>"
+            >
 
-        <button type="submit">Search</button>
-        <a href="index.php">Reset</a>
+            <select name="filter">
+                <option value="">All Levels</option>
+                <option value="Beginner" <?= $filter === 'Beginner' ? 'selected' : '' ?>>Beginner</option>
+                <option value="Intermediate" <?= $filter === 'Intermediate' ? 'selected' : '' ?>>Intermediate</option>
+                <option value="Advanced" <?= $filter === 'Advanced' ? 'selected' : '' ?>>Advanced</option>
+                <option value="Expert" <?= $filter === 'Expert' ? 'selected' : '' ?>>Expert</option>
+            </select>
 
-    </form>
+            <button type="submit">Search</button>
+            <a href="index.php">Reset</a>
 
-    <?php if (!$rows): ?>
-        <p>No records found.</p>
-    <?php else: ?>
+        </form>
+           <h2>My Enrolled Courses</h2>
 
-        <?php foreach ($rows as $row): ?>
-            <article>
+        <?php if (!$rows): ?>
 
-                <?php if (!empty($row['Image'])): ?>
+            <p>No records found.</p>
 
-                    <?php
-                    $extension = strtolower(pathinfo($row['Image'], PATHINFO_EXTENSION));
-                    $imageName = basename($row['Image']);
-                    $uploadPath = __DIR__ . '/uploads/' . $imageName;
+        <?php else: ?>
 
-                    if (is_file($uploadPath)) {
-                        $mediaPath = 'uploads/' . rawurlencode($imageName);
-                    } else {
-                        $mediaPath = 'asset/' . rawurlencode($imageName);
-                    }
-                    ?>
+            <?php foreach ($rows as $row): ?>
 
-                    <?php if (in_array($extension, ['mp4', 'webm', 'ogv'])): ?>
+                <article class="courses-card">
 
-                        <video width="400" controls>
-                            <source src="<?= $mediaPath ?>" type="<?= $extension === 'mp4' ? 'video/mp4' : ($extension === 'webm' ? 'video/webm' : 'video/ogg') ?>">
-                            Your browser does not support the video element.
-                        </video>
+                    <h3><?= htmlspecialchars($row['CourseName']) ?></h3>
 
-                    <?php else: ?>
+                    <?php if (!empty($row['Image'])): ?>
 
-                        <img src="<?= $mediaPath ?>" alt="<?= htmlspecialchars($row['CourseName']) ?>">
+                        <?php
+                        $extension = strtolower(pathinfo($row['Image'], PATHINFO_EXTENSION));
+                        $imageName = basename($row['Image']);
+                        $uploadPath = __DIR__ . '/uploads/' . $imageName;
+
+                        if (is_file($uploadPath)) {
+                            $mediaPath = 'uploads/' . rawurlencode($imageName);
+                        } else {
+                            $mediaPath = 'asset/' . rawurlencode($imageName);
+                        }
+                        ?>
+
+                        <figure class="photos">
+
+                            <?php if (in_array($extension, ['mp4', 'webm', 'ogv'])): ?>
+
+                                <video controls>
+                                    <source src="<?= $mediaPath ?>" type="<?= $extension === 'mp4' ? 'video/mp4' : ($extension === 'webm' ? 'video/webm' : 'video/ogg') ?>">
+                                    Your browser does not support the video element.
+                                </video>
+
+                            <?php else: ?>
+
+                                <img src="<?= $mediaPath ?>" alt="<?= htmlspecialchars($row['CourseName']) ?>">
+
+                            <?php endif; ?>
+
+                        </figure>
 
                     <?php endif; ?>
 
-                <?php endif; ?>
+                    <p><?= htmlspecialchars($row['Description']) ?></p>
 
-                <h3><?= htmlspecialchars($row['CourseName']) ?></h3>
-                <p><?= htmlspecialchars($row['Description']) ?></p>
-                <p>Level: <?= htmlspecialchars($row['Level']) ?></p>
-                <p>Duration: <?= htmlspecialchars($row['Duration']) ?></p>
+                    <ul class="course-info">
+                        <li>Level: <?= htmlspecialchars($row['Level']) ?></li>
+                        <li>Length: <?= htmlspecialchars($row['Duration']) ?> Weeks</li>
+                    </ul>
 
-                <a href="edit.php?id=<?= (int) $row['CourseID'] ?>">Edit</a>
-                <a href="delete.php?id=<?= (int) $row['CourseID'] ?>">Delete</a>
+                    <a href="edit.php?id=<?= (int) $row['CourseID'] ?>">Edit</a>
+                    <a href="delete.php?id=<?= (int) $row['CourseID'] ?>">Delete</a>
 
-            </article>
+                </article>
+
+            <?php endforeach; ?>
+
+        <?php endif; ?>
+
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+
+            <?php
+            $linkParams = ['page' => $i];
+
+            if ($search !== '') {
+                $linkParams['q'] = $search;
+            }
+
+            if ($filter !== '') {
+                $linkParams['filter'] = $filter;
+            }
+
+            $url = 'index.php?' . http_build_query($linkParams);
+            ?>
+
+            <a href="<?= htmlspecialchars($url) ?>">
+                <?= $i ?>
+            </a>
+
+        <?php endfor; ?>
+
+    </section>
+
+    <section id="beginners">
+
+        <h2>Beginner Courses</h2>
+
+        <?php foreach ($beginnerCourses as $course): ?>
+            <?= htmlspecialchars($course['CourseName']) ?><br>
         <?php endforeach; ?>
 
-    <?php endif; ?>
+    </section>
 
-    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+    <section id="coursesummary">
 
-        <?php
-        $linkParams = ['page' => $i];
+        <h2>Courses at a Glance</h2>
 
-        if ($search !== '') {
-            $linkParams['q'] = $search;
-        }
+        <?php foreach ($summaries as $summary): ?>
+            <?= htmlspecialchars($summary['CourseName']) ?>
+            (<?= htmlspecialchars($summary['Duration']) ?> Weeks)<br>
+        <?php endforeach; ?>
 
-        if ($filter !== '') {
-            $linkParams['filter'] = $filter;
-        }
+    </section>
 
-        $url = 'index.php?' . http_build_query($linkParams);
-        ?>
+    <section id="totalduration">
 
-        <a href="<?= htmlspecialchars($url) ?>">
-            <?= $i ?>
-        </a>
+        <h2>Total Course Duration</h2>
 
-    <?php endfor; ?>
+        Total Duration: <?= $totalWeeks ?> Weeks
 
-</section>
+    </section>
 
-<section id="resources">
-<h2>Learning Resources</h2>
+    <section id="resources">
 
-<article>
-<h3>Video Tutorial</h3>
-<p>Learn programming through video lessons. Provided step by step for your easier learning.</p>
-</article>
+        <h2>Learning Resources</h2>
 
-<article>
-<h3>Practical Exercises</h3>
-<p>Improve your programming skills by solving practical problems.</p>
-<a href="https://www.codynn.com/challenges/bundles">Start Practicing</a>
-</article>
+        <article>
+            <h3>Video Tutorial</h3>
+            <p>
+                Learn programming through video lessons.
+                Provided step by step for your easier learning.
+            </p>
+        </article>
 
-<article>
-<h3>Audio Books</h3>
-<p>Listen to educational audiobooks and improve your knowledge while learning on the go.</p>
-<audio controls>
-    <source src="asset/horse.ogv" type="video/ogg">
-    <source src="asset/horse.mp3" type="audio/mpeg">
-    Your browser does not support the audio element.
-</audio>
-</article>
-</section>
+        <article>
+            <h3>Practical Exercises</h3>
+            <p>
+                Improve your programming skills by solving practical problems.
+            </p>
+            <a href="https://www.codynn.com/challenges/bundles">
+                Start Practicing
+            </a>
+        </article>
 
-<aside id="dashboard">
-<h2>Student Dashboard</h2>
-<section>
-<h3>My Progress</h3>
-<p>Full Stack Development - 55%</p>
-<p>Machine Learning - 30%</p>
-<p>Python Programming - 40%</p>
-</section>
-<section>
-<h3>Announcements</h3>
-<p>New learning materials are now available!!!</p>
-</section>
-</aside>
+        <article>
+            <h3>Audio Books</h3>
+            <p>
+                Listen to educational audiobooks and improve your knowledge
+                while learning on the go.
+            </p>
+
+            <audio controls>
+                <source src="asset/horse.ogv" type="audio/ogg">
+                <source src="asset/horse.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </article>
+
+    </section>
+
+    <aside id="dashboard">
+
+        <h2>Student Dashboard</h2>
+
+        <section>
+            <h3>My Progress</h3>
+
+            <p>Full Stack Development - 55%</p>
+            <p>Machine Learning - 30%</p>
+            <p>Python Programming - 40%</p>
+        </section>
+
+        <section>
+            <h3>Announcements</h3>
+            <p>New learning materials are now available!!!</p>
+        </section>
+
+    </aside>
+
 </main>
 
 <footer>
-<p>Contact: 96621460</p>
-<p>Location: Kalopul, Kathmandu</p>
+    <p>Contact: 96621460</p>
+    <p>Location: Kalopul, Kathmandu</p>
 </footer>
 
 </body>
