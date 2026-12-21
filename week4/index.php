@@ -89,6 +89,7 @@ $totalWeeks = (int) $durationStmt->fetchColumn();
         <ul id="lists">
             <li><a href="#courses">Enrolled Courses</a></li>
             <li><a href="#resources">Available Courses</a></li>
+            <li><a href="add.php">Add Course</a></li>
             <li><a href="#dashboard">My Dashboard</a></li>
             <li><a href="tutors.html">Tutors</a></li>
         </ul>
